@@ -1,0 +1,22 @@
+[
+  {
+    "bron_url": "https://example.invalid/v60/test-record-01",
+    "model": "Volvo V60",
+    "uitvoering": "TEST-uitvoering A",
+    "bouwjaar": 2099,
+    "kilometerstand": 123456,
+    "brandstof": "TEST-brandstof",
+    "vraagprijs": 999999,
+    "bijzonderheden": "FICTIEF TESTRECORD - geen echte advertentie of marktdata."
+  },
+  {
+    "bron_url": "https://example.invalid/v60/test-record-02",
+    "model": "Volvo V60",
+    "uitvoering": "TEST-uitvoering B",
+    "bouwjaar": 2098,
+    "kilometerstand": 234567,
+    "brandstof": "TEST-brandstof",
+    "vraagprijs": 888888,
+    "bijzonderheden": "FICTIEF TESTRECORD - geen echte advertentie of marktdata."
+  }
+]
