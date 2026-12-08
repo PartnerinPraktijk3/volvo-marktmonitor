@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Een browserdemo van de Volvo Marktmonitor met fictieve V60-testgegevens.">
+    <title>Volvo Marktmonitor - testdemo</title>
+    <link rel="stylesheet" href="./web/demo.css">
+    <script type="module" src="./web/demo.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Eerste pilot</p>
+        <h1>Volvo Marktmonitor</h1>
+        <p>Een kleine demo van het vastleggen van V60-occasiongegevens.</p>
+      </header>
+
+      <section class="notice" aria-labelledby="testdata-title">
+        <h2 id="testdata-title">Let op: alleen fictieve testgegevens</h2>
+        <p>
+          De auto's, uitvoeringen, bouwjaren, kilometerstanden en prijzen hieronder
+          zijn verzonnen om de CSV-functie te testen. Dit zijn geen echte advertenties
+          of marktgegevens. Er wordt niets van de website van Van den Heuvel Auto's
+          opgehaald.
+        </p>
+      </section>
+
+      <section aria-labelledby="records-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="records-title">V60-testrecords</h2>
+            <p>Download de getoonde records als CSV om de uitvoer te controleren.</p>
+          </div>
+          <button id="download" type="button" disabled>Download CSV</button>
+        </div>
+
+        <p id="status" role="status" aria-live="polite">Testgegevens laden...</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Uitvoering</th>
+                <th scope="col">Bouwjaar</th>
+                <th scope="col">Kilometerstand</th>
+                <th scope="col">Brandstof</th>
+                <th scope="col">Vraagprijs</th>
+                <th scope="col">Bijzonderheden</th>
+              </tr>
+            </thead>
+            <tbody id="records"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>
+        De demo voert alleen in je browser uit. Er is geen database en er worden geen
+        gegevens naar een server verstuurd.
+      </footer>
+    </main>
+  </body>
+</html>

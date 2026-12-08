@@ -4,6 +4,14 @@ Dit kleine prototype demonstreert hoe V60-records naar een CSV-meetbestand gaan.
 Het leest uitsluitend een lokaal JSON-bestand; het haalt nog niets van een website
 op en doet geen prijsvergelijking of inkoopadvies.
 
+## Online testdemo
+
+De statische browserdemo staat in `index.html` en gebruikt hetzelfde fictieve
+JSON-testbestand. Na het inschakelen van GitHub Pages is de demo beschikbaar op
+`https://partnerinpraktijk3.github.io/volvo-marktmonitor/`. De knop downloadt een
+CSV vanuit de browser. De Python-versie hieronder blijft een apart programma en
+wordt niet door GitHub Pages uitgevoerd.
+
 ## Testen met voorbeeldgegevens
 
 De twee records in `data/sample_v60.json` zijn **fictieve testgegevens**. De
