@@ -1,8 +1,51 @@
 # Volvo Marktmonitor - eerste pilot
 
-Dit kleine prototype demonstreert hoe V60-records naar een CSV-meetbestand gaan.
-Het leest uitsluitend een lokaal JSON-bestand; het haalt nog niets van een website
-op en doet geen prijsvergelijking of inkoopadvies.
+Dit kleine prototype bevat een lokale prijsanalyse en een aparte export van
+V60-records naar een CSV-meetbestand. Het haalt geen gegevens van websites op.
+De prijsanalyse geeft signalen voor nader onderzoek, geen inkoopadvies.
+
+## Lokale analyse-agent
+
+Start de agent met ingebouwde **fictieve testgegevens**:
+
+```bash
+python3 src/marktmonitor_agent.py
+```
+
+Dit schrijft `marktmonitor.csv` in de huidige map. Voor eigen lokale gegevens:
+
+```bash
+python3 src/marktmonitor_agent.py --input gegevens.json --output rapport.csv
+```
+
+Het JSON-bestand bevat een lijst met objecten met deze verplichte velden:
+
+```json
+[
+  {
+    "model": "V60", "uitvoering": "T6 Recharge", "brandstof": "plug-in hybride",
+    "bouwjaar": 2022, "km": 80000, "prijs": 28000, "type": "markt",
+    "bron": "https://example.invalid/v60/1", "fictief": true
+  }
+]
+```
+
+Voeg ook minstens één record met type `eigen` of `inkoop` toe. `type` is
+`markt`, `eigen` of `inkoop`; `fictief` is een JSON-boolean en moet voor alle
+records gelijk zijn. Prijzen zijn positieve getallen, bouwjaar en km gehele
+getallen; km is niet negatief. Het invoerformaat verschilt van dat van de
+oudere V60-export hieronder.
+
+Per eigen of inkooprecord vergelijkt de agent marktrecords met exact hetzelfde
+model, dezelfde uitvoering en brandstof, maximaal één jaar verschil in
+bouwjaar en maximaal 20.000 km verschil. Vanaf drie vergelijkingen berekent
+de agent de mediaan en het procentuele prijsverschil; bij afgerond minstens 5%
+verschil volgt een signaal voor nader onderzoek. Anders meldt het rapport
+of de prijs binnen 5% ligt; bij minder dan drie vergelijkingen meldt het
+onvoldoende vergelijkingen. Het rapport bevat ook het UTC-meetmoment en behoudt
+de invoervelden, waaronder de bron en aanduiding fictief. Het is een CSV met
+puntkomma's en UTF-8-BOM; bestaande uitvoerbestanden worden overschreven.
+Aangeleverde gegevens worden niet onafhankelijk geverifieerd.
 
 ## Online testdemo
 
@@ -48,8 +91,10 @@ python3 -m unittest discover -s tests
 data/
   sample_v60.json       # fictieve testrecords
 src/
+  marktmonitor_agent.py # lokale prijsanalyse naar CSV
   volvo_monitor.py      # JSON naar CSV
 tests/
+  test_marktmonitor_agent.py
   test_volvo_monitor.py
 README.md
 ```
